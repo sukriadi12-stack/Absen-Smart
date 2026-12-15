@@ -476,3 +476,563 @@ tbody tr:hover td { background: var(--bg-subtle); }
   cursor: pointer;
   font-family: inherit;
 }
+
+
+/* =========================================================================
+   ABSEN SMART v2.0 — KARTU PELAJAR LANDSCAPE MODERN (CR80) & LAPORAN RESMI
+   ========================================================================= */
+.idcard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+.idcard {
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 85.6 / 54;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+  border: 1px solid #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  margin: 0 auto;
+}
+
+.idcard[data-accent="indigo"]  { --card-grad: linear-gradient(135deg, #1e1b4b 0%, #4338ca 60%, #6366f1 100%); --card-acc: #4338ca; --card-soft: #eef2ff; }
+.idcard[data-accent="blue"]    { --card-grad: linear-gradient(135deg, #0c4a6e 0%, #0284c7 60%, #38bdf8 100%); --card-acc: #0284c7; --card-soft: #e0f2fe; }
+.idcard[data-accent="emerald"] { --card-grad: linear-gradient(135deg, #064e3b 0%, #059669 60%, #10b981 100%); --card-acc: #059669; --card-soft: #d1fae5; }
+.idcard[data-accent="maroon"]  { --card-grad: linear-gradient(135deg, #450a0a 0%, #991b1b 60%, #dc2626 100%); --card-acc: #991b1b; --card-soft: #fee2e2; }
+
+.idcard-head {
+  background: var(--card-grad);
+  color: #ffffff;
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.idcard-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  font-weight: 800;
+  font-size: 13px;
+}
+.idcard-logo img { width: 100%; height: 100%; object-fit: cover; }
+
+.idcard-head-text { min-width: 0; flex: 1; }
+.idcard-head-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.idcard-head-school {
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.idcard-head-year {
+  font-size: 9.5px;
+  opacity: 0.88;
+}
+
+.idcard-body {
+  flex: 1;
+  padding: 10px 14px 6px;
+  display: grid;
+  grid-template-columns: 74px 1fr 78px;
+  gap: 11px;
+  align-items: center;
+  background: radial-gradient(circle at bottom right, var(--card-soft), #ffffff 65%);
+}
+
+.idcard-photo {
+  width: 74px;
+  height: 94px;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 2px solid var(--card-acc);
+  background: var(--card-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--card-acc);
+  font-weight: 800;
+  font-size: 22px;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+}
+.idcard-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.idcard-info { min-width: 0; text-align: left; }
+.idcard-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+  margin-bottom: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.idcard-kelas-pill {
+  display: inline-block;
+  background: var(--card-soft);
+  color: var(--card-acc);
+  border: 1px solid var(--card-acc);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 8px;
+  border-radius: 999px;
+  margin-bottom: 5px;
+}
+.idcard-row {
+  font-size: 10.5px;
+  color: #334155;
+  line-height: 1.45;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.idcard-row strong { color: #0f172a; }
+
+.idcard-qr-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 4px;
+}
+.idcard-qr-box { display: flex; justify-content: center; }
+.idcard-token-mini {
+  font-family: ui-monospace, monospace;
+  font-size: 8.2px;
+  color: #475569;
+  margin-top: 2px;
+  font-weight: 700;
+}
+
+.idcard-foot {
+  padding: 4px 14px 7px;
+  border-top: 1px dashed #cbd5e1;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.idcard-foot-note {
+  font-size: 9px;
+  color: #475569;
+  font-weight: 600;
+}
+.idcard-bc-mini {
+  width: 120px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+}
+
+/* ==================== KOP SURAT & TANDA TANGAN CETAK LAPORAN ==================== */
+.print-letterhead {
+  display: none;
+  border-bottom: 3px double #0f172a;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+  align-items: center;
+  gap: 14px;
+}
+.print-letterhead-logo {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+}
+.print-letterhead-text { flex: 1; text-align: center; }
+.print-letterhead-school { font-size: 18px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; color: #000; }
+.print-letterhead-addr { font-size: 12px; color: #334155; margin-top: 2px; }
+.print-letterhead-doc { font-size: 14px; font-weight: 700; margin-top: 8px; text-transform: uppercase; color: #000; }
+.print-letterhead-period { font-size: 12px; color: #334155; }
+
+.print-sign-grid {
+  display: none;
+  margin-top: 28px;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  page-break-inside: avoid;
+}
+.print-sign-box { text-align: center; font-size: 12.5px; color: #000; }
+.print-sign-space { height: 64px; }
+
+.photo-thumb-sm {
+  width: 36px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.schedule-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .print-letterhead { display: flex !important; }
+  .print-sign-grid { display: grid !important; }
+  .idcard-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 85.6mm) !important;
+    gap: 5mm !important;
+    justify-content: center !important;
+  }
+  .idcard {
+    width: 85.6mm !important;
+    height: 54mm !important;
+    max-width: none !important;
+    border-radius: 3mm !important;
+    box-shadow: none !important;
+    border: 0.4mm dashed #64748b !important;
+  }
+  table { font-size: 11px !important; }
+  th, td { padding: 6px 8px !important; border: 1px solid #cbd5e1 !important; color: #000 !important; }
+  th { background: #e2e8f0 !important; }
+}
+
+
+/* =========================================================================
+   ABSEN SMART v2.0 — BIG ADMIN TILE TABS, FORM MODALS, TOAST & PER-DAY UI
+   ========================================================================= */
+
+/* 1. BIG ICON TILE TABS (PANEL ADMIN) */
+.admin-tile-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.admin-tile-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 20px 14px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 2px solid var(--border);
+  color: var(--text-main);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.admin-tile-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+.admin-tile-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+.admin-tile-icon svg {
+  width: 32px;
+  height: 32px;
+}
+.admin-tile-btn[data-tile="pengaturan"] .admin-tile-icon { background: rgba(79, 70, 229, 0.12); color: #4f46e5; }
+.admin-tile-btn[data-tile="wa"]         .admin-tile-icon { background: rgba(16, 185, 129, 0.14); color: #059669; }
+.admin-tile-btn[data-tile="siswa"]      .admin-tile-icon { background: rgba(14, 165, 233, 0.14); color: #0284c7; }
+.admin-tile-btn[data-tile="guru"]       .admin-tile-icon { background: rgba(245, 158, 11, 0.15); color: #d97706; }
+
+.admin-tile-title {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.admin-tile-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.admin-tile-btn.active {
+  color: #ffffff;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -6px rgba(79, 70, 229, 0.42);
+}
+.admin-tile-btn[data-tile="pengaturan"].active { background: linear-gradient(135deg, #4338ca, #6366f1); }
+.admin-tile-btn[data-tile="wa"].active         { background: linear-gradient(135deg, #047857, #10b981); box-shadow: 0 10px 24px -6px rgba(16, 185, 129, 0.42); }
+.admin-tile-btn[data-tile="siswa"].active      { background: linear-gradient(135deg, #0369a1, #0ea5e9); box-shadow: 0 10px 24px -6px rgba(14, 165, 233, 0.42); }
+.admin-tile-btn[data-tile="guru"].active       { background: linear-gradient(135deg, #b45309, #f59e0b); box-shadow: 0 10px 24px -6px rgba(245, 158, 11, 0.42); }
+
+.admin-tile-btn.active .admin-tile-icon {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+.admin-tile-btn.active .admin-tile-sub {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+@media (max-width: 820px) {
+  .admin-tile-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .admin-tile-btn { padding: 15px 10px; gap: 7px; }
+  .admin-tile-icon { width: 50px; height: 50px; border-radius: 13px; }
+  .admin-tile-icon svg { width: 26px; height: 26px; }
+  .admin-tile-title { font-size: 13.5px; }
+}
+
+/* 2. FORM MODALS (TAMBAH/EDIT SISWA, GURU, JADWAL, CSV) */
+.modal-dialog {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  text-align: left;
+  animation: modalPopIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.modal-dialog.modal-lg { max-width: 740px; }
+
+@keyframes modalPopIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-head {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg-subtle);
+}
+.modal-head-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.modal-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+.modal-close-btn:hover { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+.modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.modal-foot {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-subtle);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* 3. PER-DAY SCHEDULE MATRIX IN MODAL & TABLE */
+.day-sched-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.day-sched-table th, .day-sched-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.day-sched-table tr.day-off td {
+  opacity: 0.55;
+  background: var(--bg-subtle);
+}
+.day-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.day-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+}
+.day-chip.off {
+  opacity: 0.55;
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* 4. TOAST NOTIFICATION SYSTEM */
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 390px;
+  width: calc(100vw - 32px);
+  pointer-events: none;
+}
+
+.toast-item {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--primary);
+  box-shadow: 0 12px 30px -4px rgba(15, 23, 42, 0.22);
+  animation: toastSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+.toast-item.toast-success { border-left-color: #10b981; }
+.toast-item.toast-warning { border-left-color: #f59e0b; }
+.toast-item.toast-error   { border-left-color: #ef4444; }
+.toast-item.toast-info    { border-left-color: #0ea5e9; }
+
+.toast-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.toast-success .toast-icon { background: rgba(16, 185, 129, 0.15); color: #059669; }
+.toast-warning .toast-icon { background: rgba(245, 158, 11, 0.16); color: #d97706; }
+.toast-error   .toast-icon { background: rgba(239, 68, 68, 0.15); color: #dc2626; }
+.toast-info    .toast-icon { background: rgba(14, 165, 233, 0.15); color: #0284c7; }
+
+.toast-body { flex: 1; min-width: 0; }
+.toast-title { font-size: 13.5px; font-weight: 800; line-height: 1.25; margin-bottom: 2px; }
+.toast-msg { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; word-break: break-word; }
+.toast-close {
+  background: none;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  font-size: 17px;
+  line-height: 1;
+  padding: 2px 4px;
+}
+.toast-close:hover { color: var(--text-main); }
+
+.toast-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: currentColor;
+  opacity: 0.28;
+  transform-origin: left center;
+  animation: toastBarShrink linear forwards;
+}
+.toast-success .toast-progress { color: #10b981; }
+.toast-warning .toast-progress { color: #f59e0b; }
+.toast-error   .toast-progress { color: #ef4444; }
+.toast-info    .toast-progress { color: #0ea5e9; }
+
+.toast-item.toast-leaving {
+  animation: toastSlideOut 0.22s ease forwards;
+}
+
+@keyframes toastSlideIn {
+  from { opacity: 0; transform: translateX(36px) scale(0.96); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes toastSlideOut {
+  from { opacity: 1; transform: translateX(0) scale(1); }
+  to   { opacity: 0; transform: translateX(40px) scale(0.95); }
+}
+@keyframes toastBarShrink {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+@media (max-width: 520px) {
+  .toast-container { top: auto; bottom: 16px; right: 16px; left: 16px; width: auto; max-width: none; }
+}
